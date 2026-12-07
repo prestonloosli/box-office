@@ -222,14 +222,14 @@
 <main class="wrap">
   <header class="top">
     <span class="brand">Box Office <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
-    <span class="tag live">Modern rap trivia</span>
+    <span class="tag live">Daily Movie Trivia</span>
   </header>
 
   <section id="start" class="hero">
     <div class="hero-text">
       <div class="big-pos" aria-hidden="true">#100</div>
       <h1>Start at the bottom. Climb with rare answers.</h1>
-      <p>Seven prompts, all new school. Type your own answer. Deep cuts climb the chart faster than the names everyone says.</p>
+      <p>Seven movie prompts. Type your own answer. Deep cuts climb the chart faster than the names everyone says.</p>
     </div>
     <div class="vinyl" aria-hidden="true"><div class="label">Top<br>Spot</div></div>
     <ul class="rules">
@@ -323,211 +323,13 @@
   </div>
 </div>
 
+<script src="prompts.js"></script>
 <script>
 (function () {
   var QUESTION_TIME = 25;
 
   // Hand-set point values (higher = rarer). Real rarity would come from player data.
   // Each answer: label shown on screen, names = accepted spellings and nicknames.
-  var PROMPTS = [
-      { q: "Name a Pixar movie", answers: [
-      { label: "Toy Story", names: ["toy story"], pts: 6 },
-      { label: "Finding Nemo", names: ["finding nemo", "nemo"], pts: 6 },
-      { label: "Up", names: ["up"], pts: 8 },
-      { label: "Inside Out", names: ["inside out"], pts: 8 },
-      { label: "Coco", names: ["coco"], pts: 10 },
-      { label: "Monsters, Inc.", names: ["monsters inc", "monsters incorporated"], pts: 10 },
-      { label: "The Incredibles", names: ["the incredibles", "incredibles"], pts: 10 },
-      { label: "Cars", names: ["cars"], pts: 12 },
-      { label: "WALL-E", names: ["wall e", "walle"], pts: 12 },
-      { label: "Ratatouille", names: ["ratatouille"], pts: 15 },
-      { label: "Toy Story 3", names: ["toy story 3"], pts: 20 },
-      { label: "Inside Out 2", names: ["inside out 2"], pts: 20 },
-      { label: "Finding Dory", names: ["finding dory", "dory"], pts: 25 },
-      { label: "Incredibles 2", names: ["incredibles 2", "the incredibles 2"], pts: 25 },
-      { label: "Toy Story 2", names: ["toy story 2"], pts: 25 },
-      { label: "Toy Story 4", names: ["toy story 4"], pts: 30 },
-      { label: "Monsters University", names: ["monsters university"], pts: 35 },
-      { label: "Soul", names: ["soul"], pts: 40 },
-      { label: "A Bug's Life", names: ["a bugs life", "bugs life"], pts: 40 },
-      { label: "Brave", names: ["brave"], pts: 45 },
-      { label: "Turning Red", names: ["turning red"], pts: 45 },
-      { label: "Cars 2", names: ["cars 2"], pts: 55 },
-      { label: "Luca", names: ["luca"], pts: 60 },
-      { label: "Cars 3", names: ["cars 3"], pts: 60 },
-      { label: "Onward", names: ["onward"], pts: 65 },
-      { label: "Elemental", names: ["elemental"], pts: 65 },
-      { label: "Lightyear", names: ["lightyear"], pts: 70 },
-      { label: "The Good Dinosaur", names: ["the good dinosaur", "good dinosaur"], pts: 70 }
-    ]},
-    { q: "Name a Drake album or mixtape", answers: [
-      { label: "Take Care", names: ["take care"], pts: 10 },
-      { label: "Scorpion", names: ["scorpion"], pts: 10 },
-      { label: "Views", names: ["views", "views from the 6"], pts: 12 },
-      { label: "Certified Lover Boy", names: ["certified lover boy", "clb"], pts: 15 },
-      { label: "Nothing Was the Same", names: ["nothing was the same", "nwts"], pts: 15 },
-      { label: "Her Loss", names: ["her loss"], pts: 25 },
-      { label: "Honestly, Nevermind", names: ["honestly nevermind", "honestly never mind"], pts: 25 },
-      { label: "For All the Dogs", names: ["for all the dogs", "fatd"], pts: 25 },
-      { label: "Thank Me Later", names: ["thank me later"], pts: 30 },
-      { label: "More Life", names: ["more life"], pts: 40 },
-      { label: "If You're Reading This It's Too Late", names: ["if youre reading this its too late", "iyrtitl"], pts: 40 },
-      { label: "What a Time to Be Alive", names: ["what a time to be alive", "wattba"], pts: 55 },
-      { label: "So Far Gone", names: ["so far gone"], pts: 60 },
-      { label: "Dark Lane Demo Tapes", names: ["dark lane demo tapes", "dark lane"], pts: 70 },
-      { label: "Some Sexy Songs 4 U", names: ["some sexy songs 4 u", "some sexy songs for you", "sss4u"], pts: 80 },
-      { label: "Care Package", names: ["care package"], pts: 85 },
-      { label: "Comeback Season", names: ["comeback season"], pts: 90 }
-    ]},
-    { q: "Name a Travis Scott album", answers: [
-      { label: "Astroworld", names: ["astroworld", "astro world"], pts: 10 },
-      { label: "Utopia", names: ["utopia"], pts: 15 },
-      { label: "Birds in the Trap Sing McKnight", names: ["birds in the trap sing mcknight", "birds in the trap", "bitsm"], pts: 30 },
-      { label: "Rodeo", names: ["rodeo"], pts: 35 },
-      { label: "JACKBOYS", names: ["jackboys", "jack boys"], pts: 60 },
-      { label: "Days Before Rodeo", names: ["days before rodeo", "dbr"], pts: 70 },
-      { label: "Owl Pharaoh", names: ["owl pharaoh"], pts: 85 },
-      { label: "Huncho Jack, Jack Huncho", names: ["huncho jack jack huncho", "huncho jack"], pts: 90 }
-    ]},
-    { q: "Name a Kendrick Lamar album", answers: [
-      { label: "To Pimp a Butterfly", names: ["to pimp a butterfly", "tpab"], pts: 8 },
-      { label: "DAMN.", names: ["damn"], pts: 8 },
-      { label: "good kid, m.A.A.d city", names: ["good kid maad city", "good kid m.a.a.d city", "gkmc", "good kid"], pts: 12 },
-      { label: "Mr. Morale & the Big Steppers", names: ["mr morale and the big steppers", "mr morale", "big steppers", "morale"], pts: 25 },
-      { label: "GNX", names: ["gnx"], pts: 30 },
-      { label: "Section.80", names: ["section 80", "section80"], pts: 55 },
-      { label: "untitled unmastered.", names: ["untitled unmastered"], pts: 75 },
-      { label: "Overly Dedicated", names: ["overly dedicated"], pts: 95 }
-    ]},
-    { q: "Name a rapper from Atlanta", answers: [
-      { label: "Future", names: ["future", "future hendrix"], pts: 5 },
-      { label: "Young Thug", names: ["young thug", "thug", "yt"], pts: 5 },
-      { label: "Lil Baby", names: ["lil baby"], pts: 8 },
-      { label: "Gunna", names: ["gunna"], pts: 10 },
-      { label: "Migos", names: ["migos"], pts: 10 },
-      { label: "Playboi Carti", names: ["playboi carti", "carti"], pts: 12 },
-      { label: "21 Savage", names: ["21 savage", "21"], pts: 12 },
-      { label: "Offset", names: ["offset"], pts: 15 },
-      { label: "Quavo", names: ["quavo"], pts: 15 },
-      { label: "T.I.", names: ["ti", "t i", "tip", "tee eye"], pts: 15 },
-      { label: "Gucci Mane", names: ["gucci mane", "gucci"], pts: 20 },
-      { label: "Ludacris", names: ["ludacris"], pts: 20 },
-      { label: "Lil Yachty", names: ["lil yachty", "yachty"], pts: 20 },
-      { label: "2 Chainz", names: ["2 chainz", "two chainz", "tity boi"], pts: 25 },
-      { label: "Takeoff", names: ["takeoff"], pts: 30 },
-      { label: "Jeezy", names: ["jeezy", "young jeezy"], pts: 30 },
-      { label: "Latto", names: ["latto", "mulatto"], pts: 35 },
-      { label: "Andre 3000", names: ["andre 3000", "andre three thousand", "3 stacks"], pts: 40 },
-      { label: "Big Boi", names: ["big boi"], pts: 40 },
-      { label: "Rich Homie Quan", names: ["rich homie quan", "rich homie"], pts: 45 },
-      { label: "Killer Mike", names: ["killer mike"], pts: 50 },
-      { label: "Trouble", names: ["trouble", "young trouble"], pts: 80 },
-      { label: "Lil Keed", names: ["lil keed", "keed"], pts: 80 },
-      { label: "Peewee Longway", names: ["peewee longway", "pee wee longway"], pts: 85 },
-      { label: "Lil Gotit", names: ["lil gotit", "gotit"], pts: 90 },
-      { label: "K Camp", names: ["k camp", "kcamp"], pts: 90 }
-    ]},
-    { q: "Name a rapper from Chicago", answers: [
-      { label: "Kanye West", names: ["kanye west", "kanye", "ye"], pts: 8 },
-      { label: "Chance the Rapper", names: ["chance the rapper", "chance"], pts: 8 },
-      { label: "Lil Durk", names: ["lil durk", "durk"], pts: 8 },
-      { label: "Juice WRLD", names: ["juice wrld", "juice world", "juice"], pts: 8 },
-      { label: "Chief Keef", names: ["chief keef", "keef"], pts: 10 },
-      { label: "Polo G", names: ["polo g", "polo"], pts: 12 },
-      { label: "G Herbo", names: ["g herbo", "herbo", "lil herb"], pts: 20 },
-      { label: "King Von", names: ["king von", "von"], pts: 20 },
-      { label: "Common", names: ["common", "common sense"], pts: 20 },
-      { label: "Lupe Fiasco", names: ["lupe fiasco", "lupe"], pts: 30 },
-      { label: "Noname", names: ["noname"], pts: 35 },
-      { label: "Lil Bibby", names: ["lil bibby", "bibby"], pts: 40 },
-      { label: "Saba", names: ["saba"], pts: 40 },
-      { label: "Vic Mensa", names: ["vic mensa"], pts: 40 },
-      { label: "Famous Dex", names: ["famous dex", "dex"], pts: 45 },
-      { label: "Calboy", names: ["calboy"], pts: 45 },
-      { label: "Twista", names: ["twista", "twisted speed"], pts: 45 },
-      { label: "Fredo Santana", names: ["fredo santana", "fredo"], pts: 50 },
-      { label: "Mick Jenkins", names: ["mick jenkins"], pts: 55 },
-      { label: "Lil Reese", names: ["lil reese", "reese"], pts: 55 },
-      { label: "Katie Got Bandz", names: ["katie got bandz"], pts: 65 },
-      { label: "Joey Purp", names: ["joey purp"], pts: 70 },
-      { label: "Do or Die", names: ["do or die"], pts: 80 },
-      { label: "Femdot", names: ["femdot"], pts: 85 }
-    ]},
-    { q: "Name a female rapper", answers: [
-      { label: "Cardi B", names: ["cardi b", "cardi"], pts: 5 },
-      { label: "Nicki Minaj", names: ["nicki minaj", "nicki", "nicky minaj"], pts: 5 },
-      { label: "Megan Thee Stallion", names: ["megan thee stallion", "megan the stallion", "megan"], pts: 8 },
-      { label: "Ice Spice", names: ["ice spice"], pts: 12 },
-      { label: "GloRilla", names: ["glorilla", "glo rilla", "gloria"], pts: 12 },
-      { label: "Latto", names: ["latto", "mulatto"], pts: 15 },
-      { label: "Sexyy Red", names: ["sexyy red", "sexy red"], pts: 20 },
-      { label: "Missy Elliott", names: ["missy elliott", "missy"], pts: 20 },
-      { label: "Doja Cat", names: ["doja cat", "doja"], pts: 25 },
-      { label: "Saweetie", names: ["saweetie"], pts: 25 },
-      { label: "Lil Kim", names: ["lil kim"], pts: 25 },
-      { label: "Iggy Azalea", names: ["iggy azalea", "iggy"], pts: 25 },
-      { label: "Doechii", names: ["doechii", "doechi"], pts: 30 },
-      { label: "Lauryn Hill", names: ["lauryn hill"], pts: 30 },
-      { label: "City Girls", names: ["city girls", "jt", "yung miami"], pts: 40 },
-      { label: "Queen Latifah", names: ["queen latifah"], pts: 40 },
-      { label: "Eve", names: ["eve"], pts: 45 },
-      { label: "Flo Milli", names: ["flo milli"], pts: 50 },
-      { label: "Coi Leray", names: ["coi leray"], pts: 55 },
-      { label: "Foxy Brown", names: ["foxy brown"], pts: 55 },
-      { label: "Remy Ma", names: ["remy ma"], pts: 55 },
-      { label: "Rico Nasty", names: ["rico nasty"], pts: 60 },
-      { label: "BIA", names: ["bia"], pts: 65 },
-      { label: "Tierra Whack", names: ["tierra whack"], pts: 70 },
-      { label: "Lizzo", names: ["lizzo"], pts: 70 },
-      { label: "Azealia Banks", names: ["azealia banks"], pts: 75 },
-      { label: "Sukihana", names: ["sukihana"], pts: 80 },
-      { label: "Lola Brooke", names: ["lola brooke"], pts: 85 },
-      { label: "Monaleo", names: ["monaleo"], pts: 85 },
-      { label: "Erica Banks", names: ["erica banks"], pts: 85 },
-      { label: "Kash Doll", names: ["kash doll"], pts: 85 },
-      { label: "Molly Santana", names: ["molly santana", "molly"], pts: 85 },
-      { label: "Rubi Rose", names: ["rubi rose"], pts: 90 },
-      { label: "Cuban Doll", names: ["cuban doll"], pts: 90 }
-    ]},
-    { q: "Name a hip-hop producer", answers: [
-      { label: "Metro Boomin", names: ["metro boomin", "metro"], pts: 8 },
-      { label: "Dr. Dre", names: ["dr dre", "dre", "doctor dre"], pts: 10 },
-      { label: "Kanye West", names: ["kanye west", "kanye", "ye"], pts: 10 },
-      { label: "Mike WiLL Made-It", names: ["mike will made it", "mike will"], pts: 20 },
-      { label: "Timbaland", names: ["timbaland", "timbo"], pts: 20 },
-      { label: "Pharrell Williams", names: ["pharrell", "pharrell williams", "the neptunes", "neptunes"], pts: 20 },
-      { label: "Pi'erre Bourne", names: ["pierre bourne", "pi erre bourne", "pierre"], pts: 25 },
-      { label: "DJ Mustard", names: ["dj mustard", "mustard"], pts: 30 },
-      { label: "Southside", names: ["southside", "808 mafia"], pts: 35 },
-      { label: "Zaytoven", names: ["zaytoven"], pts: 40 },
-      { label: "Murda Beatz", names: ["murda beatz", "murda beats"], pts: 40 },
-      { label: "London on da Track", names: ["london on da track", "london on the track", "london"], pts: 40 },
-      { label: "Wheezy", names: ["wheezy"], pts: 40 },
-      { label: "Tay Keith", names: ["tay keith"], pts: 40 },
-      { label: "Hit-Boy", names: ["hit boy", "hitboy"], pts: 40 },
-      { label: "Boi-1da", names: ["boi 1da", "boi1da"], pts: 45 },
-      { label: "Noah \"40\" Shebib", names: ["40", "noah 40 shebib", "noah shebib", "noah 40"], pts: 45 },
-      { label: "DJ Premier", names: ["dj premier", "premier", "primo"], pts: 45 },
-      { label: "Cardo", names: ["cardo", "cardo got wings"], pts: 55 },
-      { label: "Kenny Beats", names: ["kenny beats"], pts: 55 },
-      { label: "Lex Luger", names: ["lex luger"], pts: 55 },
-      { label: "The Alchemist", names: ["the alchemist", "alchemist"], pts: 55 },
-      { label: "Madlib", names: ["madlib"], pts: 60 },
-      { label: "Mannie Fresh", names: ["mannie fresh", "manny fresh"], pts: 65 },
-      { label: "Sounwave", names: ["sounwave"], pts: 70 },
-      { label: "Take a Daytrip", names: ["take a daytrip", "daytrip"], pts: 70 },
-      { label: "Nick Mira", names: ["nick mira"], pts: 70 },
-      { label: "Ronny J", names: ["ronny j"], pts: 70 },
-      { label: "Bangladesh", names: ["bangladesh"], pts: 70 },
-      { label: "Drumma Boy", names: ["drumma boy"], pts: 70 },
-      { label: "Sonny Digital", names: ["sonny digital"], pts: 70 },
-      { label: "Jetsonmade", names: ["jetsonmade"], pts: 75 },
-      { label: "Mike Dean", names: ["mike dean"], pts: 60 },
-      { label: "Che Pope", names: ["che pope", "che"], pts: 80 },
-      { label: "Honorable C.N.O.T.E.", names: ["honorable cnote", "honorable c n o t e"], pts: 85 }
-    ]}
-  ];
-
   var TOTAL = PROMPTS.length;
   var MAX_SCORE = 700;
 
