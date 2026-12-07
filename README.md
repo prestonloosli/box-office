@@ -1,0 +1,44 @@
+# Box Office
+
+A daily movie trivia game where rarer answers climb you higher up the weekend chart.
+
+**Play it:** https://prestonloosli.github.io/box-office/
+
+![Box Office screenshot](screenshot.png)
+
+## How it works
+
+You get seven prompts like "Name a Pixar movie" or "Name a horror movie sequel." You type your own answer within 25 seconds. There are no multiple-choice options.
+
+- The more obscure your correct answer, the more points you earn, up to 100 per prompt.
+- Every 7 points moves you up one spot, from #100 toward #1. A perfect 700 reaches #1.
+- Wrong answers get called out and cost you time, but you can keep guessing until the clock runs out.
+- Correct answers get a reveal animation. The most common answer is labeled "Most common answer," and rarer ones are labeled up to "Rarest answer."
+
+## What's inside
+
+- **Answer matching.** Answers are normalized (case, punctuation, accents, leading "the") and compared with a small edit-distance check, so "Nemo," "finding nemo" and a one-letter typo all count.
+- **Prompts as data.** The questions and accepted answers live in `prompts.js`, separate from the game logic in `index.html`.
+- **Timer and game state.** A 25-second countdown per prompt, with scoring and chart position updated as you play.
+
+## Built with
+
+HTML, CSS and vanilla JavaScript. No frameworks or libraries.
+
+## Status and roadmap
+
+This is the first working version. Point values are currently set by hand for each answer.
+
+- [ ] Store player answers in a database and compute real rarity from them
+- [ ] A new set of prompts every day
+- [ ] Shareable result card
+- [ ] Leaderboard
+
+## Running it locally
+
+1. Clone the repository or download the files.
+2. Open `index.html` in a browser. No build step or server is needed.
+
+## About this project
+
+I built this while learning to code, with help from Claude, an AI assistant from Anthropic, for explanations and code review. The game idea and design choices are mine. The format of a daily game with typed answers and rarity scoring is inspired by Krillion.
