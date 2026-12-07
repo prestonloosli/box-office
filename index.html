@@ -474,6 +474,28 @@
     i += 1;
     if (i >= TOTAL) return showEnd();
     showPrompt();
+  }  function getPlayerId() {
+    try {
+      var id = localStorage.getItem("box_office_player");
+      if (!id) {
+        id = "p" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("box_office_player", id);
+      }
+      return id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function logPlay(eventName, scoreValue, chartPosition) {
+    if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_KEY === "undefined") return;
+    try {
+      fetch(SUPABASE_URL + "/rest/v1/plays", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ event: eventName, score: scoreValue, chart_position: chartPosition, player_id: getPlayerId() })
+      }).catch(function () {});
+    } catch (e) {}
   }
   function logGuess(promptText, guess, matchedLabel) {
     if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_KEY === "undefined") return;
@@ -614,6 +636,7 @@
   function showEnd() {
     stopTimer();
     var p = position(score);
+        logPlay("finish", score, p);
     $("endPos").textContent = "#" + p;
     $("endLabel").textContent = chartLabel(p);
     $("endScore").textContent = score + " of " + MAX_SCORE + " points";
@@ -647,6 +670,7 @@
     i = 0; score = 0; results = []; flagged = [];
     stopTimer();
     show("play");
+        logPlay("start", 0, 100);
     showPrompt();
   }
 
