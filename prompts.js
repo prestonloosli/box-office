@@ -6,6 +6,7 @@
 
 var PROMPTS = [
   { q: "Name a Pixar movie", answers: [
+    { label: "Elio", names: ["elio"], pts: 60 },
     { label: "Toy Story", names: ["toy story"], pts: 6 },
     { label: "Finding Nemo", names: ["finding nemo", "nemo"], pts: 6 },
     { label: "Up", names: ["up"], pts: 8 },
@@ -119,6 +120,7 @@ var PROMPTS = [
   ]},
 
   { q: "Name a Leonardo DiCaprio movie", answers: [
+    { label: "Don's Plum", names: ["dons plum", "don's plum"], pts: 100 },
     { label: "Titanic", names: ["titanic"], pts: 5 },
     { label: "Inception", names: ["inception"], pts: 6 },
     { label: "The Wolf of Wall Street", names: ["the wolf of wall street", "wolf of wall street"], pts: 6 },
@@ -150,6 +152,7 @@ var PROMPTS = [
   ]},
 
   { q: "Name an actor who has played a superhero", answers: [
+    { label: "Reb Brown", names: ["reb brown"], pts: 95 },
     { label: "Robert Downey Jr.", names: ["robert downey jr", "robert downey junior", "rdj", "downey"], pts: 6 },
     { label: "Chris Evans", names: ["chris evans"], pts: 6 },
     { label: "Chris Hemsworth", names: ["chris hemsworth"], pts: 8 },
@@ -193,6 +196,10 @@ var PROMPTS = [
   ]},
 
   { q: "Name a horror movie sequel", answers: [
+        { label: "Brahms: The Boy II", names: ["the boy 2", "the boy ii", "brahms the boy ii", "brahms the boy 2", "brahms"], pts: 75 },
+    { label: "Sleepaway Camp II: Unhappy Campers", names: ["sleepaway camp 2", "sleepaway camp ii", "sleepaway camp 2 unhappy campers", "unhappy campers"], pts: 90 },
+    { label: "Fear Street Part Two: 1978", names: ["fear street part two", "fear street part 2", "fear street 2", "fear street 1978", "fear street part two 1978"], pts: 55 },
+    { label: "Fear Street Part Three: 1666", names: ["fear street part three", "fear street part 3", "fear street 3", "fear street 1666", "fear street part three 1666"], pts: 60 },
     { label: "The Conjuring 2", names: ["the conjuring 2", "conjuring 2"], pts: 8 },
     { label: "It Chapter Two", names: ["it chapter two", "it chapter 2", "it 2"], pts: 8 },
     { label: "A Quiet Place Part II", names: ["a quiet place part ii", "a quiet place part 2", "quiet place part 2", "quiet place 2"], pts: 8 },
@@ -229,7 +236,6 @@ var PROMPTS = [
     { label: "Cabin Fever 2", names: ["cabin fever 2"], pts: 90 },
     { label: "Exorcist II: The Heretic", names: ["exorcist ii", "exorcist 2", "exorcist ii the heretic"], pts: 90 }
   ]},
-
   { q: "Name a movie set in space", answers: [
     { label: "Interstellar", names: ["interstellar"], pts: 6 },
     { label: "Gravity", names: ["gravity"], pts: 8 },
