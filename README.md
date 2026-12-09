@@ -26,7 +26,7 @@ You get seven prompts like "Name a Pixar movie" or "Name a horror movie sequel."
 - **Locked-down database access.** The browser can only insert rows. Row Level Security and an insert-only policy mean visitors cannot read or change anyone else's data. The key in `config.js` is a public, publishable key by design.
 - **Improving the game from real data.** I query the guesses that did not match, then add the legitimate ones to `prompts.js`. Real players have already surfaced answers I missed, such as lesser-known horror sequels.
 - **Sharing.** The share button uses the browser's Web Share API to open the native share sheet on phones, and falls back to copying the text to the clipboard on desktop.
-- **Daily puzzle.** Each day the game picks 7 prompts from a pool of 21. The date is turned into a number that seeds a shuffle, so everyone who plays on the same day gets the same prompts, and a new set appears the next day. The pool lives in `prompts.js`, `more-prompts.js` and `more-prompts-2.js`, and the selection logic is in `daily.js`.
+- **Daily puzzle.** Each day the game picks 7 prompts from a growing pool. The date is turned into a number that seeds a shuffle, so everyone who plays on the same day gets the same prompts, and a new set appears the next day. The pool lives in `prompts.js`, `more-prompts.js` and `more-prompts-2.js`, and the selection logic is in `daily.js`.
 
 ## Built with
 
