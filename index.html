@@ -331,7 +331,7 @@
 
 <script src="prompts.js"></script>
 <script src="more-prompts.js"></script>
-<script src="more-prompts-2.js"></script>
+<script src="more_prompts-2.js"></script>
 <script src="more-prompts-3.js"></script>
 <script src="daily.js"></script>
 <script>
@@ -408,14 +408,13 @@
     return prompt.answers.reduce(function (a, b) { return b.pts > a.pts ? b : a; });
   }
 
-  function tierFor(ans, prompt) {
+    function tierFor(ans, prompt) {
     var p = ans.pts;
-    if (p === maxPts(prompt)) return { key: "deep", name: "Rarest answer", sub: "Nobody saw that coming. Maximum climb.", burst: 40 };
-    if (p === minPts(prompt)) return { key: "most", name: "Most common answer", sub: "Everybody says this one. Small climb.", burst: 0 };
-    if (p >= 70) return { key: "deep", name: "Deep cut", sub: "Real heads only.", burst: 30 };
-    if (p >= 45) return { key: "rare", name: "Rare find", sub: "Most players miss that one.", burst: 18 };
-    if (p >= 21) return { key: "solid", name: "Solid pull", sub: "Not the first name people think of.", burst: 8 };
-    return { key: "common", name: "Common answer", sub: "A lot of players land on this.", burst: 0 };
+    if (p >= 100) return { key: "reel", name: "One in a Reel", sub: "Almost nobody says this. Maximum climb.", burst: 45 };
+    if (p >= 85) return { key: "cult", name: "Cult Classic", sub: "Real movie fans only.", burst: 30 };
+    if (p >= 60) return { key: "scene", name: "Scene Stealer", sub: "Most players miss that one.", burst: 18 };
+    if (p >= 30) return { key: "cast", name: "Supporting Cast", sub: "Not the first name people think of.", burst: 8 };
+    return { key: "extra", name: "Extra", sub: "Everybody says this one. Small climb.", burst: 0 };
   }
 
   /* ---------- UI helpers ---------- */
