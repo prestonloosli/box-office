@@ -374,6 +374,8 @@
       ans.names.concat([ans.label]).forEach(function (name) {
         var c = compact(name);
         if (!c) return;
+                var rest = c.slice(n.length);
+        if (c !== n && c.indexOf(n) === 0 && (/\d/.test(rest) || /^(ii|iii|iv|v|vi|vii|viii|ix|x)$/.test(rest))) return;
         var allowed = c.length >= 9 ? 2 : c.length >= 6 ? 1 : 0;
         var d = 99;
         if (c === n) d = 0;
