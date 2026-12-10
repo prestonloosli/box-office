@@ -2,7 +2,7 @@
 
 A daily movie trivia game where rarer answers climb you higher up the weekend chart.
 
-**Play it:** https://prestonloosli.github.io/box-office/
+**Play it:** https://boxofficetriviagame.com
 
 ![Box Office screenshot](screenshot.png)
 
