@@ -242,6 +242,7 @@
       <li><b>7 pts = 1 spot</b><span>A perfect 700 takes you from #100 to #1.</span></li>
     </ul>
     <button id="startBtn" class="cta" type="button">Start the climb</button>
+        <p class="note" id="puzzleDate"></p>
     <p class="note">Point values are hand-set for this demo. With real players, they would come from how many people gave the same answer. If a right answer gets called wrong, use "I think it's right" and it lands on your results page so it can be added.</p>
   </section>
 
@@ -694,6 +695,7 @@
   }
 
   $("startBtn").addEventListener("click", reset);
+    $("puzzleDate").textContent = "Today's puzzle: " + new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   $("againBtn").addEventListener("click", reset);
     $("shareBtn").addEventListener("click", shareResult);
   $("skipBtn").addEventListener("click", skip);
