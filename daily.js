@@ -43,6 +43,7 @@ function pickDaily(pool, count, key) {
 }
 
 var PUZZLE_DATE = todayKey();
+PROMPTS = pickDaily(PROMPTS.concat(MORE_PROMPTS), 7, PUZZLE_DATE);
 // Krillion-style fixed points: each answer pays its tier's value.
 // Only the single rarest answer in each prompt is worth 100.
 PROMPTS.forEach(function (p) {
